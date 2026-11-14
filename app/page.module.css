@@ -1,10 +1,28 @@
 .introductionSection {
-  padding-block: clamp(4rem, 10vw, 7rem);
+  background: #f5f5f3;
+  padding-block: clamp(4.5rem, 12vw, 8rem);
+}
+
+.introductionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+  align-items: end;
+  gap: clamp(2.5rem, 8vw, 7rem);
+}
+
+.eyebrow,
+.sectionLabel,
+.noteLabel {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
 .introductionSection h1 {
   max-width: 18ch;
-  margin: 0;
+  margin: 1.25rem 0 0;
   font-size: clamp(2.5rem, 7vw, 3.75rem);
   letter-spacing: -0.04em;
   line-height: 1.15;
@@ -31,6 +49,53 @@
 }
 
 .pageLinks a {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primaryLink {
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+.primaryLink:hover {
+  background: #444;
+}
+
+.secondaryLink {
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.secondaryLink:hover {
+  border-color: var(--color-text);
+}
+
+.profileNote {
+  border-top: 2px solid var(--color-text);
+  padding-top: 1rem;
+}
+
+.profileNote ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.profileNote li:not(:last-child)::after {
+  margin-left: 0.75rem;
+  color: var(--color-border);
+  content: "/";
+}
+
+.profileNote a {
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -53,6 +118,10 @@
   line-height: 1.3;
 }
 
+.sectionLabel {
+  margin-bottom: 0.5rem;
+}
+
 .sectionHeader > a {
   color: var(--color-muted);
   font-size: 0.875rem;
@@ -63,6 +132,14 @@
 }
 
 @media (max-width: 40rem) {
+  .introductionGrid {
+    display: block;
+  }
+
+  .profileNote {
+    margin-top: 3rem;
+  }
+
   .sectionHeader {
     align-items: flex-start;
     flex-direction: column;
