@@ -34,7 +34,32 @@ export default async function HomePage() {
               <div className={styles.heroFrame}>
                 <span className={styles.heroIndex}>01</span>
                 <span className={styles.playTag}>HELLO!</span>
-                <span className={styles.heroInitial}>椿</span>
+                <div className={styles.heroArtwork}>
+                  <div className={styles.heroWindow}>
+                    <div className={styles.windowBar}>
+                      <span />
+                      <span />
+                      <span />
+                      <small>my-portfolio</small>
+                    </div>
+                    <div className={styles.windowContent}>
+                      <span className={styles.windowEyebrow}>A LITTLE IDEA</span>
+                      <span className={styles.windowTitle}>
+                        MAKE
+                        <br />
+                        IT <em>REAL.</em>
+                      </span>
+                      <span className={styles.windowRule} />
+                      <span className={styles.windowNote}>DESIGN IN PROGRESS</span>
+                    </div>
+                  </div>
+                  <span className={styles.ideaSticker}>
+                    IDEA
+                    <br />→ WEB
+                  </span>
+                  <span className={styles.artworkSpark} />
+                  <span className={styles.artworkOrbit} />
+                </div>
                 <span className={styles.heroCaption}>DESIGN / CODE</span>
               </div>
             </div>

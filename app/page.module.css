@@ -196,22 +196,169 @@
   transform: rotate(-4deg) scale(1.08);
 }
 
-.heroInitial {
+.heroArtwork {
+  position: relative;
   display: grid;
-  width: clamp(7rem, 16vw, 10rem);
+  width: clamp(10rem, 20vw, 15rem);
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid var(--color-accent);
+}
+
+.heroArtwork::before {
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed var(--color-border);
   border-radius: 50%;
-  background: var(--color-accent-soft);
-  font-family: serif;
-  font-size: clamp(3.5rem, 9vw, 5.5rem);
-  line-height: 1;
+  content: "";
+}
+
+.heroWindow {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  overflow: hidden;
+  transform: rotate(-4deg);
+  border: 1px solid var(--color-accent);
+  border-radius: 0.7rem;
+  background: #fffefa;
+  box-shadow: 0 0.8rem 1.8rem rgb(35 57 93 / 12%);
   transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.heroVisual:hover .heroInitial {
-  transform: rotate(6deg);
+.windowBar {
+  display: flex;
+  height: 1.65rem;
+  align-items: center;
+  gap: 0.28rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-accent-soft);
+  padding-inline: 0.55rem;
+}
+
+.windowBar > span {
+  width: 0.35rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #aab6c6;
+}
+
+.windowBar small {
+  margin-left: auto;
+  color: var(--color-muted);
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.windowContent {
+  display: flex;
+  min-height: 9.5rem;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.85rem 0.9rem;
+}
+
+.windowEyebrow,
+.windowNote {
+  color: var(--color-muted);
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.windowTitle {
+  margin-top: 0.45rem;
+  color: var(--color-accent);
+  font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+}
+
+.windowTitle em {
+  color: #b48653;
+  font-style: normal;
+}
+
+.windowRule {
+  width: 2rem;
+  height: 2px;
+  margin-top: 0.65rem;
+  background: var(--color-accent);
+}
+
+.windowNote {
+  margin-top: 0.35rem;
+}
+
+.ideaSticker {
+  position: absolute;
+  z-index: 2;
+  bottom: 13%;
+  left: 0;
+  display: grid;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  transform: rotate(-10deg);
+  place-content: center;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: #f0dfb8;
+  color: var(--color-accent);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 220ms ease;
+}
+
+.artworkSpark {
+  position: absolute;
+  top: 10%;
+  right: 12%;
+  width: 1.15rem;
+  height: 1.15rem;
+  animation: drift 3.4s ease-in-out infinite;
+}
+
+.artworkSpark::before,
+.artworkSpark::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  transform: translate(-50%, -50%);
+  background: #b48653;
+  content: "";
+}
+
+.artworkSpark::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.artworkOrbit {
+  position: absolute;
+  right: 4%;
+  bottom: 16%;
+  width: 0.7rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+}
+
+.heroVisual:hover .heroWindow {
+  transform: rotate(0) translateY(-0.2rem);
+}
+
+.heroVisual:hover .ideaSticker {
+  transform: rotate(0);
+}
+
+@media (max-width: 40rem) {
+  .heroArtwork {
+    width: clamp(10rem, 58vw, 14rem);
+  }
 }
 
 @keyframes drift {
@@ -344,11 +491,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .heroFrame::before,
-  .heroFrame::after {
+  .heroFrame::after,
+  .artworkSpark {
     animation: none;
   }
 
-  .heroInitial,
+  .heroWindow,
+  .ideaSticker,
   .playTag,
   .pageLinks a {
     transition: none;
