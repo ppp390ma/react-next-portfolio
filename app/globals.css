@@ -1,8 +1,11 @@
 :root {
-  --color-background: #ffffff;
-  --color-text: #202020;
-  --color-muted: #666666;
-  --color-border: #dedede;
+  --color-background: #fcfbf8;
+  --color-text: #2b3547;
+  --color-muted: #687386;
+  --color-border: #e6e3dc;
+  --color-accent: #344b6b;
+  --color-accent-hover: #263c5a;
+  --color-accent-soft: #eef1f5;
   --content-width: 52rem;
 }
 
@@ -49,7 +52,7 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 0.15rem solid currentColor;
+  outline: 0.15rem solid var(--color-accent);
   outline-offset: 0.25rem;
 }
 
@@ -80,5 +83,5 @@ button:focus-visible {
 }
 
 ::selection {
-  background: #ececec;
+  background: #dce4f0;
 }
