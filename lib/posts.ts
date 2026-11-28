@@ -35,11 +35,12 @@ export async function getPosts(): Promise<Post[]> {
     queries: { limit: 100, orders: "-publishedAt" },
     customRequestInit: { cache: "no-store" },
   });
+  console.log("blogs", response.totalCount, response.contents.map(({ id, title }) => ({ id, title })));
   return response.contents.map(toPost);
 }
 
 // この段階の詳細はサンプルだけです。CMS記事の詳細はT10で接続します。
 export async function getPostBySlug(slug: string): Promise<Post | undefined> {
-  
+  const client = getMicroCMSClient();
   return samplePosts.find((item) => item.slug === slug);
 }
