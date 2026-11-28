@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Container } from "@/components/Container";
 import { profile } from "@/data/profile";
 import styles from "./SiteHeader.module.css";
@@ -11,6 +14,8 @@ const navigation = [
 ] as const;
 
 export function SiteHeader() {
+  const pathname = usePathname();
+
   return (
     <header className={styles.header}>
       <Container className={styles.inner}>
@@ -19,13 +24,26 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="メインナビゲーション">
           <ul className={styles.navigation}>
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link className={styles.navigationLink} href={item.href}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {navigation.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+
+              return (
+                <li key={item.href}>
+                  <Link
+                    className={`${styles.navigationLink} ${
+                      isActive ? styles.activeNavigationLink : ""
+                    }`}
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </Container>

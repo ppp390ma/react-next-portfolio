@@ -16,7 +16,7 @@ export default async function HomePage() {
       <section className={styles.introductionSection}>
         <Container>
           <div className={styles.introductionGrid}>
-            <div>
+            <div className={styles.introductionCopy}>
               <p className={styles.eyebrow}>PORTFOLIO / {profile.location}</p>
               <h1>{profile.name}</h1>
               <p className={styles.role}>{profile.role}</p>
@@ -30,16 +30,31 @@ export default async function HomePage() {
                 </Link>
               </nav>
             </div>
-            <aside className={styles.profileNote} aria-label="現在学んでいること">
-              <p className={styles.noteLabel}>NOW LEARNING</p>
-              <ul>
-                {profile.skills.slice(0, 4).map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-              <Link href="/blog">学びの記録を読む →</Link>
-            </aside>
+            <div className={styles.heroVisual} aria-hidden="true">
+              <div className={styles.heroFrame}>
+                <span className={styles.heroIndex}>01</span>
+                <span className={styles.heroInitial}>椿</span>
+                <span className={styles.heroCaption}>DESIGN / CODE</span>
+              </div>
+            </div>
           </div>
+        </Container>
+      </section>
+
+      <section className={styles.learningSection}>
+        <Container>
+          <header className={styles.learningHeader}>
+            <p className={styles.sectionLabel}>WHAT I AM WORKING TOWARD</p>
+            <h2>伝わるWeb制作を目指して</h2>
+          </header>
+          <ol className={styles.goalList}>
+            {profile.learningGoals.map((goal, index) => (
+              <li key={goal}>
+                <span className={styles.goalIndex}>0{index + 1}</span>
+                <p>{goal}</p>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 

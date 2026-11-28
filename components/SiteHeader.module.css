@@ -41,6 +41,12 @@
   text-decoration: underline;
 }
 
+.activeNavigationLink {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+}
+
 @media (max-width: 36rem) {
   .inner {
     min-height: auto;
