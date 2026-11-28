@@ -20,5 +20,7 @@
 }
 
 .list {
+  display: grid;
+  gap: 0.75rem;
   margin-top: clamp(3rem, 8vw, 5rem);
 }
