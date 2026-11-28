@@ -33,6 +33,7 @@ export default async function HomePage() {
             <div className={styles.heroVisual} aria-hidden="true">
               <div className={styles.heroFrame}>
                 <span className={styles.heroIndex}>01</span>
+                <span className={styles.playTag}>HELLO!</span>
                 <span className={styles.heroInitial}>椿</span>
                 <span className={styles.heroCaption}>DESIGN / CODE</span>
               </div>
