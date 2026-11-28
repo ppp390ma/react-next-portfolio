@@ -2,7 +2,7 @@
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
   background:
-    linear-gradient(135deg, transparent 72%, #f0f0ed 72%),
+    linear-gradient(135deg, transparent 72%, var(--color-accent-soft) 72%),
     #fafaf8;
   padding-block: clamp(4.5rem, 12vw, 8rem);
 }
@@ -23,7 +23,7 @@
 .sectionLabel,
 .noteLabel {
   margin: 0;
-  color: var(--color-muted);
+  color: var(--color-accent);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -65,12 +65,12 @@
 }
 
 .primaryLink {
-  background: var(--color-text);
+  background: var(--color-accent);
   color: var(--color-background);
 }
 
 .primaryLink:hover {
-  background: #444;
+  background: var(--color-accent-hover);
 }
 
 .secondaryLink {
@@ -95,7 +95,7 @@
 
 .heroVisual::before {
   inset: 12% -12% -8% 18%;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-accent);
 }
 
 .heroVisual::after {
@@ -103,7 +103,7 @@
   height: 5rem;
   right: -2rem;
   bottom: -2rem;
-  background: var(--color-text);
+  background: var(--color-accent);
   border-radius: 50%;
 }
 
@@ -112,7 +112,7 @@
   inset: 0;
   display: grid;
   place-content: center;
-  border: 1px solid var(--color-text);
+  border: 1px solid var(--color-accent);
   background:
     linear-gradient(90deg, transparent 49.8%, var(--color-border) 50%, transparent 50.2%),
     linear-gradient(transparent 49.8%, var(--color-border) 50%, transparent 50.2%),
@@ -125,7 +125,7 @@
   z-index: 2;
   width: 0.65rem;
   height: 0.65rem;
-  border: 1px solid var(--color-text);
+  border: 1px solid var(--color-accent);
   border-radius: 50%;
   background: var(--color-background);
   content: "";
@@ -156,6 +156,7 @@
 .heroIndex {
   top: 1.25rem;
   left: 1.25rem;
+  color: var(--color-accent);
 }
 
 .heroCaption {
@@ -170,8 +171,8 @@
   top: 18%;
   right: -1.25rem;
   transform: rotate(7deg);
-  border: 1px solid var(--color-text);
-  background: var(--color-text);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
   color: var(--color-background);
   padding: 0.35rem 0.65rem;
   font-size: 0.75rem;
@@ -189,9 +190,9 @@
   width: clamp(7rem, 16vw, 10rem);
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid var(--color-text);
+  border: 1px solid var(--color-accent);
   border-radius: 50%;
-  background: #f5f5f2;
+  background: var(--color-accent-soft);
   font-family: serif;
   font-size: clamp(3.5rem, 9vw, 5.5rem);
   line-height: 1;
@@ -234,7 +235,7 @@
 
 .goalList li {
   min-height: 8rem;
-  border-top: 1px solid var(--color-text);
+  border-top: 1px solid var(--color-accent);
   border-right: 1px solid var(--color-border);
   padding: 1.25rem 1.5rem 1.25rem 0;
 }
@@ -248,7 +249,7 @@
 }
 
 .goalIndex {
-  color: var(--color-muted);
+  color: var(--color-accent);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;

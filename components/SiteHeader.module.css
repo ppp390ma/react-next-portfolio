@@ -37,12 +37,12 @@
 }
 
 .navigationLink:hover {
-  color: var(--color-text);
+  color: var(--color-accent);
   text-decoration: underline;
 }
 
 .activeNavigationLink {
-  color: var(--color-text);
+  color: var(--color-accent);
   text-decoration: underline;
   text-decoration-thickness: 0.12em;
 }

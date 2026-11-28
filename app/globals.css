@@ -3,6 +3,9 @@
   --color-text: #202020;
   --color-muted: #666666;
   --color-border: #dedede;
+  --color-accent: #23395d;
+  --color-accent-hover: #172945;
+  --color-accent-soft: #edf1f7;
   --content-width: 52rem;
 }
 
@@ -80,5 +83,5 @@ button:focus-visible {
 }
 
 ::selection {
-  background: #ececec;
+  background: #dce4f0;
 }
