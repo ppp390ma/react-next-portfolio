@@ -20,7 +20,7 @@ export default async function BlogPage() {
           授業で学んだ内容、制作中に起きた問題、試したことを記録します。
         </p>
       </header>
-
+        {posts.length === 0 ? <p>記事はまだありません。</p> : null}
       <div className={styles.list}>
         {posts.map((post) => (
           <PostCard key={post.id} post={post} />
