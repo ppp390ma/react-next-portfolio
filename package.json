@@ -2,7 +2,9 @@
   "name": "react-next-portfolio-2026",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=24 <25" },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -13,7 +15,7 @@
     "test:curriculum": "node scripts/test-curriculum.mjs"
   },
   "dependencies": {
-    "microcms-js-sdk": "3.4.0",
+    "microcms-js-sdk": "^3.1.0",
     "next": "16.3.8",
     "react": "19.2.8",
     "react-dom": "19.2.8",

@@ -1,12 +1,22 @@
 .item {
   display: grid;
   gap: 1rem;
-  border-top: 1px solid var(--color-border);
-  padding-block: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: #fffefa;
+  box-shadow: 0 4px 14px rgb(34 53 79 / 4%);
+  padding: 1rem;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
 }
 
-.item:last-child {
-  border-bottom: 1px solid var(--color-border);
+.item:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  box-shadow: 0 8px 20px rgb(34 53 79 / 8%);
 }
 
 .thumbnailLink {
@@ -17,7 +27,9 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
+  overflow: hidden;
   border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
   background: #f5f5f5;
   object-fit: cover;
 }
@@ -57,5 +69,11 @@
     grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
     align-items: start;
     gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
   }
 }

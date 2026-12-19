@@ -1,10 +1,37 @@
 .introductionSection {
-  padding-block: clamp(4rem, 10vw, 7rem);
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+  background:
+    linear-gradient(135deg, transparent 72%, var(--color-accent-soft) 72%),
+    #fdfcf9;
+  padding-block: clamp(4.5rem, 12vw, 8rem);
+}
+
+.introductionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+  align-items: center;
+  gap: clamp(2.5rem, 8vw, 7rem);
+}
+
+.introductionCopy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow,
+.sectionLabel,
+.noteLabel {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
 .introductionSection h1 {
   max-width: 18ch;
-  margin: 0;
+  margin: 1.25rem 0 0;
   font-size: clamp(2.5rem, 7vw, 3.75rem);
   letter-spacing: -0.04em;
   line-height: 1.15;
@@ -31,7 +58,365 @@
 }
 
 .pageLinks a {
-  font-weight: 600;
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.pageLinks a:hover {
+  transform: translateY(-2px);
+}
+
+.primaryLink {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.primaryLink:hover {
+  background: var(--color-accent-hover);
+}
+
+.secondaryLink {
+  border: 1px solid var(--color-border);
+  background: #fff;
+}
+
+.secondaryLink:hover {
+  border-color: var(--color-text);
+}
+
+.heroVisual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.heroVisual::before,
+.heroVisual::after {
+  position: absolute;
+  content: "";
+}
+
+.heroVisual::before {
+  inset: 12% -12% -8% 18%;
+  border: 1px solid var(--color-accent);
+}
+
+.heroVisual::after {
+  width: 5rem;
+  height: 5rem;
+  right: -2rem;
+  bottom: -2rem;
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+.heroFrame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  border: 1px solid var(--color-accent);
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(90deg, transparent 49.8%, var(--color-border) 50%, transparent 50.2%),
+    linear-gradient(transparent 49.8%, var(--color-border) 50%, transparent 50.2%),
+    #fffefa;
+}
+
+.heroFrame::before,
+.heroFrame::after {
+  position: absolute;
+  z-index: 2;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-background);
+  content: "";
+}
+
+.heroFrame::before {
+  top: 28%;
+  left: 12%;
+  animation: drift 3.2s ease-in-out infinite;
+}
+
+.heroFrame::after {
+  right: 16%;
+  bottom: 24%;
+  width: 1.15rem;
+  height: 1.15rem;
+  animation: drift 4.2s ease-in-out infinite reverse;
+}
+
+.heroIndex,
+.heroCaption {
+  position: absolute;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.heroIndex {
+  top: 1.25rem;
+  left: 1.25rem;
+  color: var(--color-accent);
+}
+
+.heroCaption {
+  right: 1.25rem;
+  bottom: 1.25rem;
+  writing-mode: vertical-rl;
+}
+
+.playTag {
+  position: absolute;
+  z-index: 3;
+  top: 18%;
+  right: -1.25rem;
+  transform: rotate(7deg);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-background);
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  transition: transform 180ms ease;
+}
+
+.heroVisual:hover .playTag {
+  transform: rotate(-4deg) scale(1.08);
+}
+
+.heroArtwork {
+  position: relative;
+  display: grid;
+  width: clamp(10rem, 20vw, 15rem);
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.heroArtwork::before {
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed var(--color-border);
+  border-radius: 50%;
+  content: "";
+}
+
+.heroWindow {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  overflow: hidden;
+  transform: rotate(-4deg);
+  border: 1px solid var(--color-accent);
+  border-radius: 0.7rem;
+  background: #fffefa;
+  box-shadow: 0 0.8rem 1.8rem rgb(35 57 93 / 12%);
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.windowBar {
+  display: flex;
+  height: 1.65rem;
+  align-items: center;
+  gap: 0.28rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-accent-soft);
+  padding-inline: 0.55rem;
+}
+
+.windowBar > span {
+  width: 0.35rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #aab6c6;
+}
+
+.windowBar small {
+  margin-left: auto;
+  color: var(--color-muted);
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.windowContent {
+  display: flex;
+  min-height: 9.5rem;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.85rem 0.9rem;
+}
+
+.windowEyebrow,
+.windowNote {
+  color: var(--color-muted);
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.windowTitle {
+  margin-top: 0.45rem;
+  color: var(--color-accent);
+  font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+}
+
+.windowTitle em {
+  color: #b48653;
+  font-style: normal;
+}
+
+.windowRule {
+  width: 2rem;
+  height: 2px;
+  margin-top: 0.65rem;
+  background: var(--color-accent);
+}
+
+.windowNote {
+  margin-top: 0.35rem;
+}
+
+.ideaSticker {
+  position: absolute;
+  z-index: 2;
+  bottom: 13%;
+  left: 0;
+  display: grid;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  transform: rotate(-10deg);
+  place-content: center;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: #f0dfb8;
+  color: var(--color-accent);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 220ms ease;
+}
+
+.artworkSpark {
+  position: absolute;
+  top: 10%;
+  right: 12%;
+  width: 1.15rem;
+  height: 1.15rem;
+  animation: drift 3.4s ease-in-out infinite;
+}
+
+.artworkSpark::before,
+.artworkSpark::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  transform: translate(-50%, -50%);
+  background: #b48653;
+  content: "";
+}
+
+.artworkSpark::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.artworkOrbit {
+  position: absolute;
+  right: 4%;
+  bottom: 16%;
+  width: 0.7rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+}
+
+.heroVisual:hover .heroWindow {
+  transform: rotate(0) translateY(-0.2rem);
+}
+
+.heroVisual:hover .ideaSticker {
+  transform: rotate(0);
+}
+
+@media (max-width: 40rem) {
+  .heroArtwork {
+    width: clamp(10rem, 58vw, 14rem);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.5rem);
+  }
+}
+
+.learningSection {
+  border-bottom: 1px solid var(--color-border);
+  padding-block: clamp(3rem, 7vw, 4.5rem);
+}
+
+.learningHeader h2 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.3;
+}
+
+.goalList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goalList li {
+  min-height: 8rem;
+  border-top: 1px solid var(--color-accent);
+  border-right: 1px solid var(--color-border);
+  padding: 1.25rem 1.5rem 1.25rem 0;
+}
+
+.goalList li:not(:first-child) {
+  padding-left: 1.5rem;
+}
+
+.goalList li:last-child {
+  border-right: 0;
+}
+
+.goalIndex {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.goalList p {
+  margin: 1rem 0 0;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
 .worksSection,
@@ -53,19 +438,68 @@
   line-height: 1.3;
 }
 
+.sectionLabel {
+  margin-bottom: 0.5rem;
+}
+
 .sectionHeader > a {
   color: var(--color-muted);
   font-size: 0.875rem;
 }
 
 .contentList {
+  display: grid;
+  gap: 0.75rem;
   margin-top: 1.5rem;
 }
 
 @media (max-width: 40rem) {
+  .introductionGrid {
+    display: block;
+  }
+
+  .heroVisual {
+    width: min(18rem, 82%);
+    margin: 3.5rem auto 0;
+  }
+
+  .playTag {
+    right: -0.75rem;
+  }
+
+  .goalList {
+    grid-template-columns: 1fr;
+  }
+
+  .goalList li,
+  .goalList li:not(:first-child) {
+    min-height: 0;
+    border-right: 0;
+    padding: 1.25rem 0;
+  }
+
+  .goalList li:not(:last-child) {
+    border-bottom: 1px solid var(--color-border);
+  }
+
   .sectionHeader {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroFrame::before,
+  .heroFrame::after,
+  .artworkSpark {
+    animation: none;
+  }
+
+  .heroWindow,
+  .ideaSticker,
+  .playTag,
+  .pageLinks a {
+    transition: none;
   }
 }
